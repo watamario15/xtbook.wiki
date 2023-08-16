@@ -1,15 +1,27 @@
 xtbconv は、XTBook 辞書生成につきまとう以下の作業を自動化し、1 コマンドで辞書ファイルを得られるスクリプトです。
 
+記事の場合：
+
 1. 辞書の XML ダンプファイルのダウンロード・展開
-1. MkXTBWikiplexus-bin
-1. YomiGenesis-bin
-1. MkXTBIndexDB-bin
-1. MkRax-bin
+1. MkXTBWikiplexus
+1. YomiGenesis
+1. MkXTBIndexDB
+1. MkRax
 1. 不要な一時ファイルの削除
 1. Info.plist ファイルの配置
 1. （公開用の tarball 生成）
 
-以下の wiki に対応します。
+画像の場合：
+
+1. 画像のダンプファイルのダウンロード・展開
+1. サイズとファイル形式の変換
+1. MkImageComplex
+1. MkXTBIndexDB
+1. 不要な一時ファイルの削除
+1. Info.plist ファイルの配置
+1. （公開用の tarball 生成）
+
+以下に対応します。
 
 - Wikimedia 財団の wiki（Wikipedia など）の記事
 - Uncyclopedia 財団の wiki（Uncyclopedia など）の記事と画像
@@ -43,7 +55,7 @@ xtbconv は[こちら](https://github.com/watamario15/MkXTBWikiplexus/releases)�
 
 ## 変換
 
-以下の形式で使用します。エラーが発生した場合はそこで中止するので、エラー出力を確認してやり直してください。
+以下の形式で使用します。エラーが発生した場合はそこで中止するので、エラー出力を確認してやり直してください。なお、同梱の Info.plist は主要なもののみを用意しているため、用意していないものについては Info.plist の追加をスキップした旨のメッセージが出力されます。その場合は、手動で Info.plist を作成して辞書に追加してください。Info.plist 集のフォルダに自作のものを置いておくと、次回以降はそれが使われます。
 
 ```sh
 xtbconv <wiki 提供元> <wiki 短縮名> <日付> [分割サイズ]
@@ -56,7 +68,7 @@ xtbconv wikimedia jawiki 20230101 1900M    # 2023 年 1 月 1 日の Wikipedia �
 xtbconv uncyclomedia jaunwiki 20230101 2G  # 2023 年 1 月 1 日の Uncyclopedia 日本語版記事（配布用 tarball は 2 GB を上限に区切る） 
 xtbconv uncyclomedia jaunwikiimg 20230101  # 2023 年 1 月 1 日の Uncyclopedia 日本語版画像（日付は出力フォルダ名の決定のみに使用）
 xtbconv fandom jabrain 20230101            # 2023 年 1 月 1 日の Brain Wiki（日付は出力フォルダ名の決定のみに使用）
-xtbconv wiki.xml somewiki 20230101         # 2023 年 1 月 1 日の somewiki を、事前にダウンロードした wiki.xml から変換（日付は出力フォルダ名の決定のみに使用）
+xtbconv wiki.xml somewiki 20230101         # 2023 年 1 月 1 日の somewiki を、事前にダウンロードした wiki.xml から変換（日付は出力フォルダ名の決定のみに使用、wiki 名は出力フォルダ名の決定と Info.plist ファイルの選択に使用）
 ```
 
 Wikimedia 財団の wiki の短縮名は、[こちら](https://dumps.wikimedia.org/backup-index.html)で確認します。Uncyclomedia 財団の wiki の短縮名は、記事は「言語 2 文字 + `unwiki`」、画像は「言語 2 文字 + `unwikiimg`」となります。言語 2 文字は[こちら](https://download.uncyc.org/)で確認します。Fandom の wiki の短縮名は、Special:Statistics（特別:統計）ページ下部のダンプファイルのダウンロードリンクから確認します。例えば、Brain Wiki では[こちら](https://brain.fandom.com/ja/wiki/%E7%89%B9%E5%88%A5:%E7%B5%B1%E8%A8%88)のページです。
