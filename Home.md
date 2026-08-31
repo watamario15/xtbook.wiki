@@ -24,6 +24,7 @@ jawiki-20181011.xtbdict.tar.002
 > 画像データは個別のファイル毎にライセンスや利用条件が異なるほか、誰でも編集可能な Wiki を収集元とする性質上、権利関係が怪しい画像が含まれる場合もあります（[Wikipedia の例](https://ja.wikipedia.org/wiki/Wikipedia:%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89#%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB)）。ここで配布するデータは原則として記事閲覧目的のみのご利用とし、画像の転載などを行う際は個別の権利関係を必ずご確認ください。権利者の方で、権利を侵害するデータを発見し、当該データの削除をご希望される場合は、[issue](https://github.com/watamario15/xtbook/issues) などの経路でお問い合わせいただければ対応いたします。
 
 - Wikimedia 財団のプロジェクト: [クリエイティブ・コモンズ 表示-継承ライセンス](https://en.wikipedia.org/wiki/Wikipedia:Text_of_Creative_Commons_Attribution-ShareAlike_3.0_Unported_License)
+  - 一部例外があるので、詳細はこちらを参照ください：https://dumps.wikimedia.org/legal.html
 - Uncyclomedia 財団のプロジェクト: [クリエイティブ・コモンズ 表示-非営利-継承ライセンス](https://creativecommons.org/licenses/by-nc-sa/2.5/)
 - Fandom、Gamepedia のコミュニティ（既定）: [クリエイティブ・コモンズ 表示-継承ライセンス](https://creativecommons.org/licenses/by-sa/3.0/)
   - Wiki によっては別のライセンスが適用されている場合があります。その場合、そのライセンスに従います。
